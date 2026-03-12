@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحامية زينب كاظم</title>
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .name-container {
+            display: flex;
+            gap: 10px;
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* حركة تساقط الأحرف */
+        .char {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(-50px);
+            animation: dropIn 0.5s forwards;
+        }
+
+        @keyframes dropIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* أيقونة الميزان تظهر بعد انتهاء الاسم */
+        .law-icon {
+            margin-top: 30px;
+            font-size: 4rem;
+            opacity: 0;
+            animation: fadeIn 1s ease-in forwards;
+            animation-delay: 5s; /* تظهر بعد اكتمال كتابة الاسم */
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>المحامية</h1>
+
+    <div class="name-container" id="nameDisplay">
+        </div>
+
+    <div class="law-icon">⚖️</div>
+
+    <script>
+        const name = "ZAINAB KADHIM";
+        const container = document.getElementById('nameDisplay');
+
+        // تحويل الاسم إلى أحرف منفصلة مع تأخير زمني لكل حرف
+        name.split('').forEach((char, index) => {
+            const span = document.createElement('span');
+            span.textContent = char === ' ' ? '\u00A0' : char; // معالجة المسافات
+            span.className = 'char';
+            span.style.animationDelay = `${(index + 1) * 0.3}s`; // كل حرف ينزل بعد 0.3 ثانية من الذي قبله
+            container.appendChild(span);
+        });
+    </script>
+
+</body>
+</html>
